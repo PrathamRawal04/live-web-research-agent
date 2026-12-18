@@ -1,0 +1,14 @@
+
+langchain>=1.0,<2.0
+langchain-groq>=0.3
+langchain-core>=1.0,<2.0
+
+ddgs>=9.0
+
+requests>=2.32
+beautifulsoup4>=4.12
+python-dotenv>=1.0
+
+opentelemetry-api>=1.28
+opentelemetry-sdk>=1.28
+opentelemetry-exporter-otlp-proto-http>=1.28

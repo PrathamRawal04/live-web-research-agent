@@ -1,0 +1,25 @@
+
+services:
+  jaeger:
+    image: jaegertracing/jaeger:2.13.0
+    container_name: jaeger
+    restart: unless-stopped
+
+    ports:
+      # Jaeger Web UI
+      - "16686:16686"
+
+      # OTLP gRPC receiver
+      - "4317:4317"
+
+      # OTLP HTTP receiver
+      - "4318:4318"
+
+    environment:
+      - LOG_LEVEL=info
+
+    healthcheck:
+      test: ["CMD", "/cmd/jaeger/jaeger", "healthcheck"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
