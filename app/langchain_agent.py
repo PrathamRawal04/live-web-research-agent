@@ -3,7 +3,7 @@ from functools import lru_cache
 
 from langchain.agents import create_agent
 
-from .groq_model import get_gemini_model
+from .groq_model import get_groq_model
 from .search_tools import duckduckgo_search
 from .observability import tracer
 
@@ -38,7 +38,7 @@ Rules:
 @lru_cache(maxsize=1)
 def create_research_agent():
 
-    llm = get_gemini_model()
+    llm = get_groq_model()
 
     agent = create_agent(
         model=llm,
